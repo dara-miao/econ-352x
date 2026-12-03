@@ -24,10 +24,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Upload dist
+      - name: Upload encrypted site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: site-encrypted
 
       - name: Deploy to GitHub Pages
         id: deployment

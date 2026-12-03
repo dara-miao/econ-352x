@@ -7,6 +7,7 @@
     "prepare-data": "node scripts/prepare.mjs",
     "dev": "node scripts/prepare.mjs && vite",
     "build": "node scripts/prepare.mjs && tsc -b && vite build",
+    "encrypt": "node scripts/encrypt-site.mjs",
     "serve": "node serve.mjs",
     "start": "node scripts/prepare.mjs && tsc -b && vite build && node serve.mjs",
     "lint": "oxlint",
