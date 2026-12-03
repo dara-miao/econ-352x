@@ -1,0 +1,36 @@
+/** Course files named in the upload set. Titles come from those filenames. */
+export const documents = [
+  { id: 'topic1', filename: 'Topic_1_Course_Description_and_Overview_0441.pdf', title: 'Topic 1 — Course description and overview', group: 'background', kind: 'slides', onFinal: false },
+  { id: 'topic2', filename: 'Topic_2_Macroeconomic_Measurements_GDP_55e6.pdf', title: 'Topic 2 — GDP', group: 'background', kind: 'slides', onFinal: false },
+  { id: 'topic3', filename: 'Topic_3_Macroeconomic_Measurements_inflation_and_Interest_Rate_6fc4.pdf', title: 'Topic 3 — Inflation and interest rates', group: 'background', kind: 'slides', onFinal: false },
+  { id: 'topic4', filename: 'Topic_4_Production_and_Labor_Market_d6ae.pdf', title: 'Topic 4 — Production and the labor market', group: 'background', kind: 'slides', onFinal: false },
+  { id: 'topic5', filename: 'Topic_5_S_I_and_Goods_Market_Equilibrium1_9630.pdf', title: 'Topic 5 — Saving, investment, and goods-market equilibrium', group: 'background', kind: 'slides', onFinal: false },
+  { id: 'topic6', filename: 'Topic_6_Sources_Drivers_of_Growth_Growth_Accounting_and_Solow_Models_129f.pdf', title: 'Topic 6 — Growth accounting and Solow', group: 'background', kind: 'slides', onFinal: false },
+  { id: 'topic7', filename: 'Topic_7_Sources_Drivers_of_Growth_Endogenous_Growth_Model_and_Challenges_5f40.pdf', title: 'Topic 7 — Endogenous growth', group: 'background', kind: 'slides', onFinal: false },
+  { id: 'topic8', filename: 'Topic_8_Business_Cycles_89ca.pdf', title: 'Topic 8 — Business cycles', group: 'final', kind: 'slides', onFinal: true },
+  { id: 'topic9', filename: 'Topic_9_Business_Cycles_Aggregate_Demand_and_Supply_bb54.pdf', title: 'Topic 9 — Aggregate demand and supply', group: 'final', kind: 'slides', onFinal: true },
+  { id: 'topic10', filename: 'Topic_10_Money_and_Payment_System_f3c1.pdf', title: 'Topic 10 — Money and the payment system', group: 'final', kind: 'slides', onFinal: true },
+  { id: 'topic11', filename: 'Topic_11_Federal_Reserve_Balance_Sheet_557e.pdf', title: 'Topic 11 — Federal Reserve balance sheet', group: 'final', kind: 'slides', onFinal: true },
+  { id: 'topic12', filename: 'Topic_12_Federal_Reserve_and_Money_Supply_d18d.pdf', title: 'Topic 12 — Federal Reserve and the money supply', group: 'final', kind: 'slides', onFinal: true },
+  { id: 'topic13', filename: 'Topic_13_Monetary_Policy_Goals_and_Models_e35d.pdf', title: 'Topic 13 — Monetary policy goals and models', group: 'final', kind: 'slides', onFinal: true },
+  { id: 'topic14', filename: 'Topic_14_Fiscal_Policy_f445.pdf', title: 'Topic 14 — Fiscal policy', group: 'final', kind: 'slides', onFinal: true },
+  { id: 'topic15', filename: 'Topic_15_The_Market_for_Foreign_Exchange_1acd.pdf', title: 'Topic 15 — The market for foreign exchange', group: 'final', kind: 'slides', onFinal: true },
+  { id: 'ps1', filename: 'Problem_Set_1_b2a3.pdf', title: 'Problem set 1', group: 'assignment', kind: 'problem-set', onFinal: false },
+  { id: 'ps2', filename: 'Problem_Set_2_7008.pdf', title: 'Problem set 2', group: 'assignment', kind: 'problem-set', onFinal: false },
+  { id: 'ps3', filename: 'Problem_Set_3_2947.pdf', title: 'Problem set 3', group: 'assignment', kind: 'problem-set', onFinal: true },
+  { id: 'syllabus', filename: 'Syllabus_ECON_352X_26055_Fall_2026_34c3.pdf', title: 'Syllabus — ECON 352X Fall 2026', group: 'admin', kind: 'syllabus', onFinal: false },
+  { id: 'project', filename: 'Project_Country_Economic_Outlook_PDF__470c.pdf', title: 'Country Economic Outlook project', group: 'assignment', kind: 'project', onFinal: false },
+  { id: 'project-template', filename: 'Project_Country_Economic_Outlook_template_0af7.pptx', title: 'Country Economic Outlook slide template', group: 'assignment', kind: 'project', onFinal: false },
+  { id: 'pal', filename: 'ECON_352_Fall_2026_PAL_Study_Sessions_a5b4.pptx', title: 'PAL study sessions', group: 'admin', kind: 'slides', onFinal: false },
+  { id: 'announcements', filename: 'announcements_5f16.md', title: 'Instructor announcements', group: 'admin', kind: 'announcement', onFinal: true },
+]
+
+export const missingNotes = [
+  { id: 'exam-1-review', filename: 'ECON_352_Exam_1_review_ee03.md', title: 'Exam 1 review' },
+  { id: 'midterm-2-review', filename: 'ECON_352_Midterm_2_review_efa1.md', title: 'Midterm 2 review' },
+  { id: 'business-cycles-note', filename: 'ECON_352_business_cycle_and_AD_AS_e51e.md', title: 'Business cycle and AD–AS lecture note' },
+  { id: 'growth-models', filename: 'ECON_352_growth_models_exam_focus_c004.md', title: 'Growth models, exam focus' },
+  { id: 'saving-investment', filename: 'ECON_352_saving_and_investment_465a.md', title: 'Saving and investment' },
+  { id: 'fed-tools-note', filename: 'ECON_352_the_Fed_policy_tools_and_shadow_banking_4ef1.md', title: 'Fed policy tools and shadow banking' },
+  { id: 'long-run-growth', filename: 'ECON_long_run_economic_growth_a515.md', title: 'Long-run economic growth' },
+]

@@ -1,0 +1,14 @@
+ECON 352X final desk — personal study site. Do not publish it.
+
+From this folder:
+
+  npx serve -l 43123 .
+
+or, from the project root after npm install:
+
+  node serve.mjs
+
+Then open http://127.0.0.1:43123
+
+Opening index.html as a file:// URL will not load the PDF viewer reliably.
+Slide deep links look like http://127.0.0.1:43123/#topic13/p36

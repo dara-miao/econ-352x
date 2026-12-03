@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@import "@fontsource/fraunces/latin-500.css";
+@import "@fontsource/fraunces/latin-600.css";
+@import "@fontsource/fraunces/latin-700.css";
+@import "@fontsource/source-sans-3/latin-400.css";
+@import "@fontsource/source-sans-3/latin-600.css";
+
+@theme {
+  --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
+  --font-serif: "Fraunces", "Iowan Old Style", Palatino, Georgia, serif;
+  --color-paper: #f3efe4;
+  --color-ink: #1c1612;
+  --color-muted: #5e564c;
+  --color-cardinal: #8f1d1d;
+  --color-cardinal-deep: #6e1414;
+  --color-gold: #8a6830;
+  --color-card: #fffdf8;
+  --color-line: #e4d9c6;
+  --color-moss: #24574a;
+  --color-flag: #f6e4d4;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+[id] {
+  scroll-margin-top: 5.25rem;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 500px at 100% -10%, rgba(143, 29, 29, 0.08), transparent 50%),
+    var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+mark {
+  background: #f3d48a;
+  color: inherit;
+  padding: 0 0.12em;
+  border-radius: 0.15em;
+}
+
+.prose-note h1,
+.prose-note h2,
+.prose-note h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.prose-note h1 {
+  font-size: 1.85rem;
+  margin: 0 0 0.4rem;
+}
+
+.prose-note h2 {
+  font-size: 1.35rem;
+  margin: 0;
+}
+
+.prose-note p {
+  margin: 0.55rem 0;
+  line-height: 1.55;
+}
+
+.prose-note ul,
+.prose-note ol {
+  margin: 0.4rem 0 0.7rem;
+  padding-left: 1.2rem;
+}
+
+.prose-note li {
+  margin: 0.28rem 0;
+  line-height: 1.5;
+}
+
+.prose-note strong {
+  font-weight: 650;
+}
+
+.prose-note blockquote {
+  margin: 0.8rem 0;
+  padding: 0.7rem 0.9rem;
+  border-left: 3px solid var(--color-gold);
+  background: #f8f1e2;
+  color: var(--color-ink);
+}
+
+.formula {
+  font-family: var(--font-serif);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+}
