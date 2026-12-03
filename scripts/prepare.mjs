@@ -7,6 +7,7 @@ import MiniSearch from 'minisearch'
 import { documents, missingNotes } from '../content/documents.js'
 import { exam } from '../content/exam.js'
 import { formulas, unsettledFormulas } from '../content/formulas.js'
+import { noteMeta } from '../content/note-meta.js'
 import { units } from '../content/roadmap.js'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -69,7 +70,7 @@ function parseNote(filename, raw) {
     }
   }
   const sections = []
-  const chunks = body.split(/^## /m)
+  const chunks = body.split(/^#{2,3} /m)
   const intro = chunks[0].trim()
   if (intro) sections.push({ id: 'overview', heading: 'Overview', markdown: intro })
   for (const chunk of chunks.slice(1)) {
@@ -81,6 +82,12 @@ function parseNote(filename, raw) {
     const markdown = (nl === -1 ? '' : chunk.slice(nl + 1)).trim()
     sections.push({ id, heading, markdown })
   }
+  const h1 = body.match(/^#\s+(.+)$/m)
+  if (!meta.title && h1) meta.title = h1[1].trim()
+  if (!meta.date) {
+    const parsed = parseDateLine(body)
+    if (parsed) meta.date = parsed
+  }
   return {
     id: meta.id || slug(filename),
     title: meta.title || filename,
@@ -91,6 +98,17 @@ function parseNote(filename, raw) {
     priorityLabel: meta.prioritylabel || '',
     sections,
   }
+}
+
+function parseDateLine(text) {
+  const match = text.match(/\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun),?\s+(\d{1,2})\s+([A-Za-z]{3,9})\s+(\d{2,4})/)
+  if (!match) return null
+  const months = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 }
+  const month = months[match[2].slice(0, 3).toLowerCase()]
+  if (!month) return null
+  let year = Number(match[3])
+  if (year < 100) year += 2000
+  return `${year}-${String(month).padStart(2, '0')}-${String(match[1]).padStart(2, '0')}`
 }
 
 function slug(value) {
@@ -147,19 +165,23 @@ function convertPptx(pptx, destPdf) {
 }
 
 function loadNotes(uploads) {
-  const fromDisk = new Map()
-  for (const file of fs.readdirSync(notesDir).filter((name) => name.endsWith('.md'))) {
-    const note = parseNote(file, fs.readFileSync(path.join(notesDir, file), 'utf8'))
-    fromDisk.set(note.filename, note)
-  }
+  const uploaded = []
   for (const [name, file] of uploads) {
-    if (!name.endsWith('.md') || name === 'announcements_5f16.md') continue
+    if (!name.endsWith('.md')) continue
+    if (name === 'announcements.md' || name === 'announcements_5f16.md') continue
     const note = parseNote(name, fs.readFileSync(file, 'utf8'))
-    note.filename = name
-    note.fromUpload = true
-    fromDisk.set(name, note)
+    const meta = noteMeta[name] || {}
+    Object.assign(note, meta, { filename: name, fromUpload: true })
+    uploaded.push(note)
   }
-  const notes = [...fromDisk.values()].sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`))
+  const fromDisk = []
+  if (!uploaded.length && fs.existsSync(notesDir)) {
+    for (const file of fs.readdirSync(notesDir).filter((name) => name.endsWith('.md'))) {
+      fromDisk.push(parseNote(file, fs.readFileSync(path.join(notesDir, file), 'utf8')))
+    }
+  }
+  const notes = (uploaded.length ? uploaded : fromDisk).sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`))
+  fs.rmSync(notesOutDir, { recursive: true, force: true })
   ensure(notesOutDir)
   for (const note of notes) {
     const rebuilt = rebuildMarkdown(note)
@@ -215,21 +237,32 @@ function indexDocument(doc, uploads) {
   if (ext === '.pptx') convertPptx(source, pdfPath)
   else fs.copyFileSync(source, pdfPath)
   record.pdf = `materials/pdf/${pdfName}`
-  const count = pageCount(pdfPath)
-  record.pageCount = count
-  for (let n = 1; n <= count; n += 1) {
-    let text = extractPage(pdfPath, n)
+  const extracted = extractPages(pdfPath)
+  record.pageCount = extracted.length || pageCount(pdfPath)
+  extracted.forEach((text, index) => {
+    let pageText = text
     let ocr = false
-    if (text.replace(/\s/g, '').length < 20) {
-      const recognized = ocrPage(pdfPath, n)
-      if (recognized.replace(/\s/g, '').length > text.replace(/\s/g, '').length) {
-        text = recognized
+    if (pageText.replace(/\s/g, '').length < 20) {
+      const recognized = ocrPage(pdfPath, index + 1)
+      if (recognized.replace(/\s/g, '').length > pageText.replace(/\s/g, '').length) {
+        pageText = recognized
         ocr = true
       }
     }
-    record.pages.push({ page: n, text: text.trim(), ocr })
-  }
+    record.pages.push({ page: index + 1, text: pageText.trim(), ocr })
+  })
+  console.log(`  ${doc.id}: ${record.pages.length} pages`)
   return record
+}
+
+function extractPages(pdf) {
+  const text = execFileSync('pdftotext', ['-layout', '-enc', 'UTF-8', pdf, '-'], {
+    encoding: 'utf8',
+    maxBuffer: 40_000_000,
+  })
+  const parts = text.split('\f')
+  if (parts.length && !parts[parts.length - 1].trim()) parts.pop()
+  return parts
 }
 
 function validate(notes, docs) {
@@ -344,6 +377,7 @@ if (fs.existsSync(workerSrc)) fs.copyFileSync(workerSrc, workerDest)
 
 const uploads = findUploads()
 console.log(`Uploads found: ${uploads.size}`)
+fs.rmSync(materialsDir, { recursive: true, force: true })
 const notes = loadNotes(uploads)
 const indexed = documents.map((doc) => indexDocument(doc, uploads))
 const announcement = indexed.find((doc) => doc.id === 'announcements')

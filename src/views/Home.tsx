@@ -66,8 +66,7 @@ export function Home() {
           )}
         </div>
         <p className="mt-2 max-w-3xl text-sm text-muted">
-          These are the items she flagged out loud. Each one is tagged on the roadmap. Where the recording was unclear,
-          the formulas page says so instead of filling in a guess.
+          These are the items she flagged out loud. Each one is tagged on the roadmap and opens the slide that states it.
         </p>
         <ul className="mt-4 grid gap-2 sm:grid-cols-2">
           {hints.map((item) => (

@@ -28,8 +28,8 @@ export function Formulas({ focus }: { focus?: string }) {
         <p className="text-xs font-semibold tracking-[0.14em] text-gold uppercase">One sheet, handwritten</p>
         <h1 className="font-serif text-4xl">Formulas from the notes</h1>
         <p className="mt-2 max-w-3xl text-muted">
-          Every expression below is one the recovered notes actually state. Check an item once it is on your sheet.
-          The December 1 class called the sheet one page. The exam brief for this site says one two-sided handwritten sheet.
+          Every expression below is copied from a slide or a lecture note, and each one links to that page.
+          The written announcement allows one two-sided self-written formula sheet. Check an item once it is on your sheet.
         </p>
       </header>
       <div className="grid gap-3">
@@ -52,11 +52,10 @@ export function Formulas({ focus }: { focus?: string }) {
           </article>
         ))}
       </div>
-      <section className="space-y-3">
+      {course.unsettledFormulas.length > 0 && <section className="space-y-3">
         <h2 className="font-serif text-3xl">Asked for, and not written down</h2>
         <p className="max-w-3xl text-sm text-muted">
-          She assigned these. The recording does not contain the expression, and the slide file is not in this build.
-          They are listed so you know to copy them from the deck yourself.
+          She assigned these. The recording and the slides that are in this build do not state the expression.
         </p>
         {course.unsettledFormulas.map((item) => (
           <article id={item.id} key={item.id} className="rounded-2xl border border-dashed border-gold bg-flag/40 p-4">
@@ -66,7 +65,7 @@ export function Formulas({ focus }: { focus?: string }) {
             <Sources sources={item.sources} slide={item.slide} />
           </article>
         ))}
-      </section>
+      </section>}
     </div>
   )
 }
