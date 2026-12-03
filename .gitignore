@@ -8,9 +8,6 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
-dist
-incoming
-public/materials
 dist-ssr
 *.local
 
